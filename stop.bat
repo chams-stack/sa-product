@@ -1,0 +1,23 @@
+@echo off
+echo Stopping all services...
+
+echo Stopping SA Core...
+for /f "tokens=5" %%a in ('netstat -aon ^| find ":8081" ^| find "LISTENING"') do taskkill /F /PID %%a 2>nul
+
+echo Stopping Core Backend...
+for /f "tokens=5" %%a in ('netstat -aon ^| find ":8082" ^| find "LISTENING"') do taskkill /F /PID %%a 2>nul
+
+echo Stopping SA Gateway...
+for /f "tokens=5" %%a in ('netstat -aon ^| find ":9999" ^| find "LISTENING"') do taskkill /F /PID %%a 2>nul
+
+echo Stopping SA SM Connector...
+for /f "tokens=5" %%a in ('netstat -aon ^| find ":9003" ^| find "LISTENING"') do taskkill /F /PID %%a 2>nul
+
+echo Stopping SA App (Frontend)...
+for /f "tokens=5" %%a in ('netstat -aon ^| find ":9000" ^| find "LISTENING"') do taskkill /F /PID %%a 2>nul
+
+echo Stopping NestJS Connector...
+for /f "tokens=5" %%a in ('netstat -aon ^| find ":9004" ^| find "LISTENING"') do taskkill /F /PID %%a 2>nul
+
+echo All services stopped.
+pause
